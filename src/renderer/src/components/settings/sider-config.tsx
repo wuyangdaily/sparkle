@@ -27,7 +27,7 @@ const SiderConfig: React.FC = () => {
     tunCardStatus = 'col-span-1',
     gatewayCardStatus = 'col-span-1',
     profileCardStatus = 'col-span-2',
-    proxyCardStatus = 'col-span-2',
+    proxyCardStatus = 'col-span-1',
     ruleCardStatus = 'col-span-1',
     resourceCardStatus = 'col-span-1',
     overrideCardStatus = 'col-span-1',

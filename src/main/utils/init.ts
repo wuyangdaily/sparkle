@@ -190,6 +190,33 @@ async function migration(): Promise<void> {
     }
   }
 
+  // 旧版默认侧边栏顺序升级到新版默认顺序，自己拖动过的顺序保持不变
+  const legacySiderOrder = [
+    'sysproxy',
+    'tun',
+    'dns',
+    'sniff',
+    'proxy',
+    'connection',
+    'profile',
+    'mihomo',
+    'rule',
+    'resource',
+    'override',
+    'log',
+    'substore'
+  ]
+  const currentSiderOrder = appConfig.siderOrder ?? []
+  const siderOrderWithoutGateway = currentSiderOrder.filter((key) => key !== 'gateway')
+  if (
+    siderOrderWithoutGateway.length === legacySiderOrder.length &&
+    siderOrderWithoutGateway.every((key, index) => key === legacySiderOrder[index])
+  ) {
+    appConfigPatch.siderOrder = currentSiderOrder.includes('gateway')
+      ? [...defaultConfig.siderOrder, 'gateway']
+      : [...defaultConfig.siderOrder]
+  }
+
   if (Object.keys(appConfigPatch).length > 0) {
     await patchAppConfig(appConfigPatch)
   }
