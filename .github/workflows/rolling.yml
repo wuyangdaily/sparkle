@@ -85,7 +85,8 @@ jobs:
           prerelease: true
 
   aur:
-    if: needs.prepare.outputs.tag == 'rolling'
+    # AUR 包由上游维护，fork 没有发布密钥，只在上游仓库发布
+    if: needs.prepare.outputs.tag == 'rolling' && github.repository_owner == 'xishang0128'
     needs: [prepare, publish]
     uses: ./.github/workflows/aur.yml
     secrets:
